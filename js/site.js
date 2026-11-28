@@ -1,55 +1,69 @@
 const SERVICE_SCOPES = {
-  improvements: {
-    index: "01 · Interiors & fabric",
-    title: "Home Improvements",
-    summary:
-      "Interior upgrades delivered with care for the rest of the house, and with the least disruption we can manage.",
-    inclusions: [
-      "Interior painting, specialist finishes and wallpapering",
-      "Cabinetry, shelving and carpentry adjustments",
-      "Kitchen and bathroom cosmetic refreshes, hardware and tiling",
-      "Lighting, flooring and finishing trim"
-    ],
-    cadence: "Project-based, with the scope and price agreed before work starts."
-  },
   maintenance: {
-    index: "02 · Preventative care",
-    title: "Ongoing Maintenance",
-    summary:
-      "Regular upkeep that catches small faults before they become larger repairs.",
+    index: "01 · Upkeep",
+    title: "Home maintenance",
+    summary: "Repairs and general home upkeep, handled with as little disruption as the job allows.",
     inclusions: [
-      "Seasonal interior and exterior checks",
-      "Doors, hinges, ironmongery, seals and minor joinery",
-      "Picture hanging, fixture fitting and snagging lists",
-      "Coordination of a specialist trade when the job needs one"
+      "Repairs around the house",
+      "General day-to-day upkeep",
+      "Small jobs grouped into one visit"
     ],
-    cadence: "A quarterly retainer, or a one-off visit when something needs attention."
+    cadence: "A single visit, or upkeep on a regular basis. The work is agreed before it starts."
   },
   cleaning: {
-    index: "03 · Housekeeping",
-    title: "White-Glove Cleaning",
-    summary:
-      "Residential cleaning matched to the surfaces in the house, including stone, timber, brass and textiles.",
+    index: "02 · Housekeeping",
+    title: "Cleaning services",
+    summary: "Deep cleaning aimed at a spotless home, not a quick once-over.",
     inclusions: [
-      "Weekly or fortnightly housekeeping",
-      "Seasonal deep cleans and interior glass and woodwork",
-      "Post-renovation and move-in or move-out cleans",
-      "Products chosen for stone, wood and lacquer"
+      "A thorough clean through the home",
+      "One-off deep cleans",
+      "A regular cleaning visit"
     ],
-    cadence: "The same team, on an agreed day and time."
+    cadence: "Booked as a one-off, or kept to an agreed day."
+  },
+  windows: {
+    index: "03 · Glass",
+    title: "Window cleaning",
+    summary: "Windows cleaned inside and out, so the glass is clear from both sides.",
+    inclusions: [
+      "Interior glass",
+      "Exterior glass",
+      "Frames left tidy after the clean"
+    ],
+    cadence: "A one-off clean, or a regular round."
+  },
+  outdoor: {
+    index: "04 · Outside",
+    title: "Gardening & outdoor care",
+    summary: "Gardens and outdoor spaces kept looking cared for through the year.",
+    inclusions: [
+      "Garden upkeep",
+      "Outdoor areas around the house",
+      "Seasonal attention when the garden needs it"
+    ],
+    cadence: "A visit when it is due, or outdoor care on a regular rhythm."
   },
   decluttering: {
-    index: "04 · Organisation",
-    title: "Curated Decluttering",
-    summary:
-      "A calm edit of what stays, and storage that is straightforward to keep using.",
+    index: "05 · Organisation",
+    title: "Decluttering & organisation",
+    summary: "Rooms edited and set out so they stay calm, functional and easy to use.",
     inclusions: [
-      "Room-by-room sorting and a plan for how the space is used",
-      "Wardrobe, dressing room and pantry organisation",
-      "Editing before a move, and unpacking after one",
-      "Donation or removal arranged discreetly"
+      "Sorting what stays and what goes",
+      "Spaces arranged so they can be used",
+      "A result that is straightforward to keep"
     ],
-    cadence: "A half day, a full day, or a series of rooms."
+    cadence: "A focused session, or several rooms in turn."
+  },
+  checks: {
+    index: "06 · Peace of mind",
+    title: "Property checks",
+    summary: "A regular look around the property, with a clear note of anything that needs attention.",
+    inclusions: [
+      "A walk around the property",
+      "A note of what needs attention",
+      "Follow-up arranged if something should be repaired"
+    ],
+    cadence: "Visits on an agreed rhythm, so the property is not left unchecked."
   }
 };
 
