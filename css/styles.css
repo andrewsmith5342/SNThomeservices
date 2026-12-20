@@ -928,11 +928,13 @@ body.show-annotations .annotation-note {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  width: min(100%, 640px);
 }
 
 @media (min-width: 720px) {
   .compare__pair {
     gap: 20px;
+    width: min(100%, 680px);
   }
 }
 
@@ -946,9 +948,7 @@ body.show-annotations .annotation-note {
 
 .compare__shot img {
   width: 100%;
-  height: clamp(220px, 34vw, 420px);
-  object-fit: cover;
-  object-position: center;
+  height: auto;
 }
 
 .compare__shot figcaption {
