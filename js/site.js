@@ -64,6 +64,21 @@ const scopeBody = document.getElementById("scopeDrawerBody");
 const scopeTitle = document.getElementById("scopeDrawerTitle");
 const scopeEyebrow = document.getElementById("scopeDrawerEyebrow");
 const consultationForm = document.getElementById("consultationForm");
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const galleryItems = [...document.querySelectorAll("[data-gallery-index]")];
+
+const GALLERY = galleryItems.map((item) => {
+  const image = item.querySelector("img");
+  return {
+    src: image.getAttribute("src"),
+    alt: image.getAttribute("alt"),
+    caption: item.querySelector(".gallery-item__caption").textContent
+  };
+});
+
+let galleryIndex = 0;
 
 function closeMenu() {
   siteMenu.classList.remove("is-open");
@@ -74,6 +89,25 @@ function closeDrawer() {
   drawerBackdrop.classList.remove("is-open");
   scopeDrawer.classList.remove("is-open");
   scopeDrawer.setAttribute("aria-hidden", "true");
+}
+
+function showGalleryImage(index) {
+  galleryIndex = (index + GALLERY.length) % GALLERY.length;
+  const photo = GALLERY[galleryIndex];
+  lightboxImage.src = photo.src;
+  lightboxImage.alt = photo.alt;
+  lightboxCaption.textContent = photo.caption;
+}
+
+function openLightbox(index) {
+  showGalleryImage(index);
+  lightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  lightbox.hidden = true;
+  document.body.style.overflow = "";
 }
 
 function openScope(serviceKey) {
@@ -123,11 +157,28 @@ document.querySelectorAll("[data-open-scope]").forEach((button) => {
   button.addEventListener("click", () => openScope(button.dataset.openScope));
 });
 
+galleryItems.forEach((item) => {
+  item.addEventListener("click", () => openLightbox(Number(item.dataset.galleryIndex)));
+});
+
+document.querySelector("[data-close-lightbox]").addEventListener("click", closeLightbox);
+document.querySelector("[data-lightbox-prev]").addEventListener("click", () => showGalleryImage(galleryIndex - 1));
+document.querySelector("[data-lightbox-next]").addEventListener("click", () => showGalleryImage(galleryIndex + 1));
+
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
+    closeLightbox();
     closeDrawer();
     closeMenu();
   }
+
+  if (lightbox.hidden) return;
+  if (event.key === "ArrowLeft") showGalleryImage(galleryIndex - 1);
+  if (event.key === "ArrowRight") showGalleryImage(galleryIndex + 1);
 });
 
 consultationForm.addEventListener("submit", (event) => {

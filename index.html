@@ -37,6 +37,7 @@
         <a href="#about">About</a>
         <a href="#why">Why us</a>
         <a href="#work">Our work</a>
+        <a href="#gallery">Gallery</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -290,12 +291,90 @@
         <div class="section-head">
           <div class="section-head__title">
             <p class="eyebrow">Our work</p>
-            <h2 class="display-h2">Let’s talk about <em>your project.</em></h2>
+            <h2 class="display-h2">Before and <em>after.</em></h2>
           </div>
-          <p class="lead">Looking to improve, maintain or organise your home? We would love to hear from you.</p>
+          <p class="lead">A kitchen and a bathroom, shown as they were and as they are now.</p>
         </div>
+
+        <div class="compare-list">
+          <article class="compare">
+            <div class="compare__head">
+              <p class="eyebrow">Kitchen</p>
+              <h3 class="display-h3">Kitchen update</h3>
+              <p class="compare__text">Original units, tiled splashback and vinyl flooring replaced with fitted cabinetry, wood worktops and a new floor.</p>
+            </div>
+            <div class="compare__pair">
+              <figure class="compare__shot">
+                <img src="images/before-after/kitchen-before.jpeg" alt="Kitchen before the update, with white units, a range cooker and cluttered worktops" width="1179" height="1558">
+                <figcaption>Before</figcaption>
+              </figure>
+              <figure class="compare__shot">
+                <img src="images/before-after/kitchen-after.jpeg" alt="Kitchen after the update, with sage cabinets, wood worktops and a wood-effect floor" width="1179" height="1556">
+                <figcaption>After</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="compare">
+            <div class="compare__head">
+              <p class="eyebrow">Bathroom</p>
+              <h3 class="display-h3">Bathroom upgrade</h3>
+              <p class="compare__text">The original suite, tiles and fittings replaced with a new vanity, WC, wall tiling and an illuminated mirror cabinet.</p>
+            </div>
+            <div class="compare__pair">
+              <figure class="compare__shot">
+                <img src="images/before-after/bathroom-before.jpeg" alt="Bathroom before the upgrade, with cream wall tiles, a pedestal basin and a shower over the bath" width="900" height="1600">
+                <figcaption>Before</figcaption>
+              </figure>
+              <figure class="compare__shot">
+                <img src="images/before-after/bathroom-after.jpeg" alt="Bathroom after the upgrade, with stone-effect wall tiles, a white vanity and an illuminated mirror" width="900" height="1600">
+                <figcaption>After</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__title">
+            <p class="eyebrow">Gallery</p>
+            <h2 class="display-h2">More of <em>our work.</em></h2>
+          </div>
+          <p class="lead">Finished rooms and outdoor space from recent projects. Select a photo to view it larger.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-item" data-gallery-index="0">
+            <img src="images/gallery/kitchen1.jpeg" alt="Finished kitchen with sage cabinets, wood worktops and a gas hob" width="1179" height="1555" loading="lazy">
+            <span class="gallery-item__caption">Kitchen</span>
+          </button>
+          <button type="button" class="gallery-item" data-gallery-index="1">
+            <img src="images/gallery/bathroom1.jpeg" alt="Finished bathroom with a walk-in shower, stone-effect tiles and a white vanity" width="1200" height="1600" loading="lazy">
+            <span class="gallery-item__caption">Bathroom</span>
+          </button>
+          <button type="button" class="gallery-item" data-gallery-index="2">
+            <img src="images/gallery/bathroom2.jpeg" alt="Finished bathroom vanity, WC and illuminated mirror cabinet" width="1200" height="1600" loading="lazy">
+            <span class="gallery-item__caption">Bathroom</span>
+          </button>
+          <button type="button" class="gallery-item" data-gallery-index="3">
+            <img src="images/gallery/bathroom3.jpeg" alt="Bathroom with grey wall tiles, a walk-in shower and a double vanity" width="1200" height="1600" loading="lazy">
+            <span class="gallery-item__caption">Bathroom</span>
+          </button>
+          <button type="button" class="gallery-item" data-gallery-index="4">
+            <img src="images/gallery/bathroom4.jpeg" alt="Bathroom with marble-effect wall tiles, a glass shower screen and wood-effect flooring" width="1200" height="1600" loading="lazy">
+            <span class="gallery-item__caption">Bathroom</span>
+          </button>
+          <button type="button" class="gallery-item gallery-item--wide" data-gallery-index="5">
+            <img src="images/gallery/garden1.jpeg" alt="Rear garden with a lawn, planted borders and a brick house" width="1600" height="1200" loading="lazy">
+            <span class="gallery-item__caption">Garden</span>
+          </button>
+        </div>
+
         <div class="talk-panel">
-          <p class="talk-panel__text">Get in touch to discuss your requirements and arrange a quotation.</p>
+          <p class="talk-panel__text">Looking to improve, maintain or organise your home? Get in touch to arrange a quotation.</p>
           <a class="btn btn--lg" href="#contact">Contact us</a>
         </div>
       </div>
@@ -413,6 +492,7 @@
             <li>S&amp;T Home Services Ltd</li>
             <li>North Yorkshire, UK</li>
             <li><a href="mailto:info@snthomeservices.co.uk">info@snthomeservices.co.uk</a></li>
+            <li><a href="#gallery">Gallery</a></li>
             <li><a href="#contact">Send an enquiry</a></li>
           </ul>
         </div>
@@ -423,6 +503,16 @@
       </div>
     </div>
   </footer>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button type="button" class="lightbox__close" data-close-lightbox aria-label="Close gallery">&times;</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Previous photo">&lsaquo;</button>
+    <figure class="lightbox__figure">
+      <img id="lightboxImage" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Next photo">&rsaquo;</button>
+  </div>
 
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="scopeDrawer" class="drawer" aria-hidden="true" aria-labelledby="scopeDrawerTitle">
