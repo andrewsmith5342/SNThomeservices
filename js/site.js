@@ -1,69 +1,58 @@
 const SERVICE_SCOPES = {
+  improvements: {
+    index: "01 · Improvements",
+    title: "Home Improvements",
+    summary: "Bathroom upgrades, decorating, painting, tiling and general home improvement.",
+    inclusions: [
+      "Bathroom upgrades",
+      "Decorating, painting and tiling",
+      "General home improvement"
+    ],
+    cadence: "From a single room to a larger home improvement project. Get in touch to discuss your requirements and arrange a quotation."
+  },
   maintenance: {
-    index: "01 · Upkeep",
-    title: "Home maintenance",
-    summary: "Repairs and general home upkeep, handled with as little disruption as the job allows.",
+    index: "02 · Upkeep",
+    title: "Property Maintenance",
+    summary: "General repairs, installations, household maintenance and practical solutions.",
     inclusions: [
-      "Repairs around the house",
-      "General day-to-day upkeep",
-      "Small jobs grouped into one visit"
+      "General repairs",
+      "Installations",
+      "Household maintenance and practical solutions"
     ],
-    cadence: "A single visit, or upkeep on a regular basis. The work is agreed before it starts."
-  },
-  cleaning: {
-    index: "02 · Housekeeping",
-    title: "Cleaning services",
-    summary: "Deep cleaning aimed at a spotless home, not a quick once-over.",
-    inclusions: [
-      "A thorough clean through the home",
-      "One-off deep cleans",
-      "A regular cleaning visit"
-    ],
-    cadence: "Booked as a one-off, or kept to an agreed day."
-  },
-  windows: {
-    index: "03 · Glass",
-    title: "Window cleaning",
-    summary: "Windows cleaned inside and out, so the glass is clear from both sides.",
-    inclusions: [
-      "Interior glass",
-      "Exterior glass",
-      "Frames left tidy after the clean"
-    ],
-    cadence: "A one-off clean, or a regular round."
-  },
-  outdoor: {
-    index: "04 · Outside",
-    title: "Gardening & outdoor care",
-    summary: "Gardens and outdoor spaces kept looking cared for through the year.",
-    inclusions: [
-      "Garden upkeep",
-      "Outdoor areas around the house",
-      "Seasonal attention when the garden needs it"
-    ],
-    cadence: "A visit when it is due, or outdoor care on a regular rhythm."
+    cadence: "Small repairs through to ongoing property maintenance. The work is discussed and quoted before it starts."
   },
   decluttering: {
-    index: "05 · Organisation",
-    title: "Decluttering & organisation",
-    summary: "Rooms edited and set out so they stay calm, functional and easy to use.",
+    index: "03 · Organisation",
+    title: "Decluttering & Organisation",
+    summary: "Helping you organise, simplify and make the most of your living space.",
     inclusions: [
-      "Sorting what stays and what goes",
-      "Spaces arranged so they can be used",
-      "A result that is straightforward to keep"
+      "Organise your living space",
+      "Simplify what you keep",
+      "Make the most of each room"
     ],
-    cadence: "A focused session, or several rooms in turn."
+    cadence: "A focused session, or several rooms in turn, shaped around how you use the space."
   },
-  checks: {
-    index: "06 · Peace of mind",
-    title: "Property checks",
-    summary: "A regular look around the property, with a clear note of anything that needs attention.",
+  cleaning: {
+    index: "04 · Housekeeping",
+    title: "Cleaning Services",
+    summary: "Deep cleaning, regular cleaning and property preparation.",
     inclusions: [
-      "A walk around the property",
-      "A note of what needs attention",
-      "Follow-up arranged if something should be repaired"
+      "Deep cleaning",
+      "Regular cleaning",
+      "Property preparation"
     ],
-    cadence: "Visits on an agreed rhythm, so the property is not left unchecked."
+    cadence: "Booked as a one-off, a regular visit, or to prepare a property."
+  },
+  care: {
+    index: "05 · Support",
+    title: "Property Care",
+    summary: "Practical support to keep your property clean, comfortable and well maintained.",
+    inclusions: [
+      "Keep the property clean",
+      "Keep it comfortable",
+      "Keep it well maintained"
+    ],
+    cadence: "Practical support for homeowners and property owners, arranged around what the property needs."
   }
 };
 
@@ -161,7 +150,7 @@ consultationForm.addEventListener("submit", (event) => {
     notes
   ].filter((line, index, all) => line !== "" || all[index - 1] !== "");
 
-  const subject = encodeURIComponent(`Consultation enquiry from ${name}`);
+  const subject = encodeURIComponent(`Enquiry from ${name}`);
   const body = encodeURIComponent(lines.join("\n"));
   window.location.href = `mailto:info@snthomeservices.co.uk?subject=${subject}&body=${body}`;
 });
